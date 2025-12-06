@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>Compteur TikTok Coins</title>
+<style>
+  body {
+    background: transparent;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  #container {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.4);
+  }
+  #coins {
+    font-size: 40px;
+    font-weight: bold;
+  }
+  #timer {
+    font-size: 25px;
+    margin-top: 5px;
+  }
+  input, button, h1, label {
+    display:none;
+  }
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="coins">0</div>
+  <div id="timer">60</div>
+</div>
+<script>
+let coins = 0;
+let timer;
+let timeLeft = 60;
+
+// Mode mini overlay : timer auto désactivé
+
+// Simulation touche C (sera remplacé par TikTok LIVE SDK)
+document.addEventListener("keydown", (e) => {
+  if (e.key === "c" || e.key === "C") {
+    coins++;
+    document.getElementById("coins").innerText = coins;
+  }
+});
+</script>
+</body>
+</html>">60</div>
+<div id="coins">0</div>
+
+<script>
+let coins = 0;
+let timer;
+let timeLeft = 60;
+
+function startTimer() {
+  clearInterval(timer);
+  timeLeft = parseInt(document.getElementById("duration").value);
+  document.getElementById("timer").innerText = timeLeft;
+
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft;
+    if (timeLeft <= 0) clearInterval(timer);
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timer);
+  timeLeft = parseInt(document.getElementById("duration").value);
+  document.getElementById("timer").innerText = timeLeft;
+}
+
+// --- SIMULATION DES COINS (TU REMPLACERAS PAR LE VRAI STREAM SDK TIKTOK) ---
+// Pour simuler : chaque appui sur la touche "C" ajoute 1 coin
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "c" || e.key === "C") {
+    coins++;
+    document.getElementById("coins").innerText = coins;
+  }
+});
+</script>
+</body>
+</html>
